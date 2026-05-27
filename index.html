@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ru" style="color-scheme:dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Ruslan Akhmerov — Founder, Airusia & Airusy PXP">
+<meta property="og:title" content="Ruslan Akhmerov — Founder">
+<meta property="og:description" content="Digital Infrastructure · AI Ecosystems">
+<title>Ruslan Akhmerov</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ══════════════════════════════════════════════
+   RESET
+══════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:linear-gradient(160deg,#1e2218 0%,#0c0e08 100%);
+  background-attachment:fixed;
+  color:#E8EAE6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100dvh;
+}
+
+/* ══════════════════════════════════════════════
+   BRAND TOKENS  — настоящий брендбук Airusia
+══════════════════════════════════════════════ */
+:root{
+  /* Airusia: сине-фиолетовый градиент */
+  --air-a:#5b6ef5;
+  --air-b:#0ea5e9;
+  --air-grad:linear-gradient(135deg,#5b6ef5 0%,#0ea5e9 100%);
+  --air-glow:rgba(91,110,245,0.25);
+  /* Airusy PXP: циан */
+  --pxp:#00e5ff;
+  --pxp-glow:rgba(0,229,255,0.2);
+  /* Шалфей */
+  --sage:#E8EAE6;
+  --sage-m:#B2AC88;
+  /* Нейтральные */
+  --bg:#0f1009;
+  --s1:#141608;
+  --s2:#191b0e;
+  --bd:rgba(232,234,230,0.07);
+  --bd2:rgba(232,234,230,0.04);
+  --t1:#E8EAE6;
+  --t2:rgba(232,234,230,0.60);
+  --t3:rgba(178,172,136,0.65);
+  --green:#22c55e;
+  --r:14px;--r-lg:18px;
+}
+
+/* ══════════════════════════════════════════════
+   SHELL  — телефонная карточка на десктопе
+══════════════════════════════════════════════ */
+.shell{
+  max-width:390px;margin:0 auto;
+  min-height:100dvh;
+  background:linear-gradient(180deg,#181c10 0%,#0f1009 55%,#0c0e08 100%);
+  background-image:
+    radial-gradient(rgba(178,172,136,0.045) 1px,transparent 1px),
+    radial-gradient(rgba(232,234,230,0.018) 1px,transparent 1px);
+  background-size:32px 32px, 16px 16px;
+  background-position:0 0, 8px 8px;
+  padding-bottom:100px;
+  position:relative;
+}
+@media(min-width:480px){
+  body{display:flex;align-items:flex-start;justify-content:center;padding:24px 0 80px}
+  .shell{
+    border-radius:36px;overflow:hidden;
+    border:1px solid rgba(178,172,136,0.1);
+    box-shadow:
+      0 0 0 1px rgba(178,172,136,0.05),
+      0 40px 100px rgba(0,0,0,.75),
+      0 0 80px rgba(178,172,136,0.04);
+    min-height:auto;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   HERO BACKGROUND  — живой градиент
+══════════════════════════════════════════════ */
+.hero-bg{
+  position:absolute;top:0;left:0;right:0;
+  height:420px;pointer-events:none;overflow:hidden;
+}
+.hero-bg::before{
+  content:'';position:absolute;
+  top:-80px;left:50%;transform:translateX(-50%);
+  width:400px;height:380px;border-radius:50%;
+  background:radial-gradient(ellipse,
+    rgba(178,172,136,0.14) 0%,
+    rgba(232,234,230,0.06) 45%,
+    transparent 72%);
+}
+.hero-bg::after{
+  content:'';position:absolute;
+  top:140px;right:8%;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(14,165,233,0.07),transparent 70%);
+}
+
+/* ══════════════════════════════════════════════
+   TOP BAR
+══════════════════════════════════════════════ */
+.topbar{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 20px 0;
+}
+.topbar-url{
+  font-family:'Syne',sans-serif;
+  font-size:11px;letter-spacing:.3px;
+  color:rgba(178,172,136,0.5);text-decoration:none;
+  transition:color .15s;
+}
+.topbar-url:hover{color:var(--sage)}
+.topbar-share{
+  position:absolute;right:20px;
+  width:34px;height:34px;border-radius:10px;
+  background:var(--s1);border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--t3);cursor:pointer;
+  transition:all .15s;
+}
+.topbar-share:hover{background:var(--s2);color:var(--t1);border-color:rgba(91,110,245,.3)}
+
+/* ══════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════ */
+.hero{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  padding:36px 24px 32px;
+  text-align:center;
+}
+
+/* ── Avatar ── */
+.avatar-wrap{
+  position:relative;width:140px;height:140px;
+  margin-bottom:24px;flex-shrink:0;
+}
+/* spinning gradient ring */
+.avatar-ring{
+  position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(from 0deg,#5b6ef5,#0ea5e9,#B2AC88,#E8EAE6,#5b6ef5);
+  animation:spinRing 5s linear infinite;
+  padding:2px;
+}
+.avatar-ring::before{
+  content:'';display:block;width:100%;height:100%;
+  border-radius:50%;background:var(--bg);
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+
+.avatar-inner{
+  position:absolute;inset:3px;border-radius:50%;
+  overflow:hidden;background:var(--s2);
+  z-index:2;
+}
+.avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-initials{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:42px;font-weight:700;
+  background:linear-gradient(145deg,#0e1030,#1a0d30);
+  background-clip:text; -webkit-background-clip:text;
+  color:transparent;
+  position:relative;
+}
+.avatar-initials::after{
+  content:'РА';
+  position:absolute;
+  background:var(--air-grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.online-dot{
+  position:absolute;bottom:8px;right:8px;z-index:3;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--green);border:2.5px solid var(--bg);
+  box-shadow:0 0 10px rgba(34,197,94,.5);
+}
+
+/* ── Name ── */
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-weight:800;line-height:1.08;
+  color:var(--t1);margin-bottom:8px;
+  letter-spacing:-0.5px;
+}
+.name-ru{display:block;font-size:28px;font-weight:800}
+.name-en{
+  display:block;font-size:11px;font-weight:600;
+  color:var(--t3);letter-spacing:2.5px;
+  text-transform:uppercase;margin-top:5px;
+}
+.hero-role{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,var(--sage-m) 0%,var(--sage) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:14px;opacity:.9;
+}
+.hero-bio{
+  font-size:14px;line-height:1.68;color:var(--t2);
+  max-width:268px;margin-bottom:20px;
+}
+
+/* ── Status tags ── */
+.tags{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin-bottom:28px;
+}
+.tag{
+  padding:5px 12px;border-radius:7px;
+  font-size:11px;font-weight:500;
+  background:rgba(178,172,136,0.07);
+  border:1px solid rgba(178,172,136,0.22);
+  color:rgba(178,172,136,0.85);
+  letter-spacing:.2px;
+}
+
+/* ── Primary CTA: Save Contact ── */
+.btn-save{
+  width:100%;padding:17px 24px;border-radius:14px;
+  background:linear-gradient(135deg,#B2AC88 0%,#d0ccaa 100%);
+  color:#0c0d08;
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:-.2px;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;
+  transition:opacity .15s,transform .12s,box-shadow .2s;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 28px rgba(178,172,136,0.28);
+}
+.btn-save::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 55%);
+  pointer-events:none;
+}
+.btn-save:hover{box-shadow:0 12px 36px rgba(178,172,136,0.38)}
+.btn-save:active{opacity:.88;transform:scale(.98)}
+.btn-save .arr{margin-left:auto;font-size:15px;opacity:.6;transition:transform .2s}
+.btn-save:hover .arr{transform:translateX(3px)}
+
+/* ── Exchange Contact ── */
+.btn-exchange{
+  width:100%;padding:14px 24px;
+  border-radius:14px;margin-top:10px;
+  background:transparent;
+  border:1px solid rgba(178,172,136,0.28);
+  color:rgba(178,172,136,0.85);
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:600;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:all .2s;
+}
+.btn-exchange:hover{
+  background:rgba(178,172,136,0.08);
+  border-color:rgba(178,172,136,0.48);
+  color:var(--sage);
+}
+.btn-exchange:active{transform:scale(.98)}
+
+/* ══════════════════════════════════════════════
+   SECTION LABEL
+══════════════════════════════════════════════ */
+.sec{
+  display:flex;align-items:center;gap:10px;
+  padding:22px 20px 14px;
+  font-family:'Syne',sans-serif;
+  font-size:9px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--sage-m);opacity:.7;
+}
+.sec::after{content:'';flex:1;height:1px;background:rgba(178,172,136,0.12)}
+
+/* ══════════════════════════════════════════════
+   3D SOCIAL ICONS GRID
+══════════════════════════════════════════════ */
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  padding:0 20px;
+}
+.s-item{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  text-decoration:none;cursor:pointer;
+  -webkit-user-select:none;user-select:none;
+}
+.s-icon{
+  width:64px;height:64px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;color:#fff;
+  position:relative;overflow:hidden;
+  /* 3D base */
+  background:var(--icbg);
+  box-shadow:
+    0 6px 18px var(--icsh,rgba(0,0,0,.35)),
+    0 2px 4px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -2px 0 rgba(0,0,0,.15);
+  transform:perspective(500px) rotateX(0deg) translateY(0);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease;
+}
+/* Shine top highlight */
+.s-icon::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:48%;
+  background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,transparent);
+  border-radius:inherit;pointer-events:none;
+}
+.s-item:hover .s-icon{
+  transform:perspective(500px) rotateX(-12deg) translateY(-8px);
+  box-shadow:
+    0 20px 40px var(--icsh,rgba(0,0,0,.4)),
+    0 6px 12px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.25),
+    inset 0 -2px 0 rgba(0,0,0,.15);
+}
+.s-item:active .s-icon{transform:perspective(500px) rotateX(0) scale(.93)}
+
+.s-lbl{font-size:10px;font-weight:600;color:rgba(178,172,136,0.7);letter-spacing:.1px}
+.s-icon svg{width:36px;height:36px;flex-shrink:0;pointer-events:none}
+
+/* Brand gradients for each icon */
+.ic-tg  {--icbg:linear-gradient(145deg,#2aabee,#0d88cc);--icsh:rgba(42,171,238,.4)}
+.ic-ph  {--icbg:linear-gradient(145deg,#0d9488,#0f766e);--icsh:rgba(13,148,136,.4)}
+.ic-mail{--icbg:var(--air-grad);                         --icsh:rgba(91,110,245,.4)}
+.ic-wa  {--icbg:linear-gradient(145deg,#25d366,#128c7e);--icsh:rgba(37,211,102,.4)}
+.ic-li  {--icbg:linear-gradient(145deg,#0a66c2,#004182);--icsh:rgba(10,102,194,.4)}
+.ic-x   {--icbg:linear-gradient(145deg,#1c1c28,#2e2e40);--icsh:rgba(120,120,160,.25)}
+.ic-ig  {--icbg:linear-gradient(145deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);--icsh:rgba(220,39,67,.4)}
+.ic-yt  {--icbg:linear-gradient(145deg,#ff2222,#cc0000);--icsh:rgba(255,34,34,.4)}
+.ic-gh  {--icbg:linear-gradient(145deg,#24292e,#3d444b);--icsh:rgba(80,80,100,.35)}
+
+/* ══════════════════════════════════════════════
+   PROJECT CARDS
+══════════════════════════════════════════════ */
+.projects{padding:0 20px;display:flex;flex-direction:column;gap:10px}
+
+.proj{
+  display:block;text-decoration:none;
+  border-radius:var(--r-lg);
+  border:1px solid var(--bd);
+  background:var(--s1);overflow:hidden;
+  transition:border-color .2s,background .2s,transform .15s,box-shadow .2s;
+}
+.proj:hover{
+  border-color:var(--pa,.3);
+  background:var(--s2);
+  box-shadow:0 8px 30px var(--ps,rgba(0,0,0,.2));
+}
+.proj:active{transform:scale(.99)}
+
+/* Top accent line */
+.proj-line{height:2px}
+.proj-air .proj-line{background:var(--air-grad)}
+.proj-pxp .proj-line{background:linear-gradient(90deg,var(--pxp),transparent)}
+
+.proj-air{--pa:rgba(91,110,245,.25);--ps:rgba(91,110,245,.12)}
+.proj-pxp{--pa:rgba(0,229,255,.2);  --ps:rgba(0,229,255,.08)}
+
+.proj-body{padding:16px 17px 12px;display:flex;align-items:flex-start;gap:14px}
+.proj-badge{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:.5px;
+}
+.proj-air .proj-badge{
+  background:rgba(91,110,245,.08);color:#60a5fa;
+  border:1px solid rgba(91,110,245,.18);
+}
+.proj-pxp .proj-badge{
+  background:rgba(0,229,255,.06);color:var(--pxp);
+  border:1px solid rgba(0,229,255,.15);
+}
+
+.proj-info{flex:1;min-width:0}
+.proj-name{
+  font-family:'Syne',sans-serif;
+  font-size:16px;font-weight:700;letter-spacing:-.3px;
+  color:var(--t1);margin-bottom:2px;
+}
+.proj-name sup{font-size:9px;opacity:.4;vertical-align:super;font-weight:600}
+.proj-type{font-size:11px;color:var(--t3);margin-bottom:7px}
+.proj-desc{font-size:12.5px;color:var(--t2);line-height:1.55}
+
+.proj-chips{padding:0 17px 13px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  font-size:9px;font-weight:700;
+  padding:3px 8px;border-radius:5px;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.proj-air .chip{background:rgba(91,110,245,.06);color:#60a5fa;border:1px solid rgba(91,110,245,.12)}
+.proj-pxp .chip{background:rgba(0,229,255,.05);color:var(--pxp);border:1px solid rgba(0,229,255,.12)}
+
+.proj-foot{
+  padding:10px 17px;border-top:1px solid var(--bd2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.proj-status{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.proj-air .proj-status{color:#60a5fa}
+.proj-pxp .proj-status{color:var(--pxp)}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
+.proj-url{font-size:10px;color:var(--t3)}
+
+/* ══════════════════════════════════════════════
+   INVESTOR BLOCK
+══════════════════════════════════════════════ */
+.invest{
+  margin:8px 20px 0;padding:20px;
+  border-radius:var(--r-lg);
+  border:1px solid rgba(178,172,136,.14);
+  background:rgba(178,172,136,.04);
+  position:relative;overflow:hidden;
+}
+.invest::before{
+  content:'';position:absolute;
+  top:-20px;right:-20px;width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(rgba(14,165,233,.12),transparent 70%);
+  pointer-events:none;
+}
+.invest-label{
+  font-family:'Syne',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--sage-m);margin-bottom:9px;opacity:.8;
+}
+.invest-title{
+  font-family:'Syne',sans-serif;
+  font-size:16px;font-weight:700;letter-spacing:-.3px;margin-bottom:7px;
+}
+.invest-text{font-size:13px;color:var(--t2);line-height:1.6}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+.footer{padding:28px 20px 0;text-align:center}
+.footer-note{font-size:13px;color:var(--t3);line-height:1.75;margin-bottom:14px}
+.footer-tg{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:12px;
+  border:1px solid var(--bd);background:var(--s1);
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:600;
+  color:#6699ff;text-decoration:none;
+  transition:background .15s,border-color .15s;
+}
+.footer-tg:hover{background:var(--s2);border-color:rgba(91,110,245,.3)}
+
+/* ══════════════════════════════════════════════
+   FLOATING ACTION BAR
+══════════════════════════════════════════════ */
+.fab{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);z-index:400;
+  display:flex;gap:2px;
+  background:rgba(15,16,9,0.92);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  border:1px solid rgba(178,172,136,0.15);
+  border-radius:100px;
+  padding:6px 10px;
+  box-shadow:
+    0 16px 50px rgba(0,0,0,.55),
+    0 0 0 1px rgba(178,172,136,0.05),
+    0 0 30px rgba(178,172,136,0.06);
+}
+@media(min-width:480px){.fab{bottom:32px}}
+
+.fab-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;cursor:pointer;
+  color:rgba(178,172,136,.45);
+  padding:6px 12px;border-radius:20px;
+  transition:background .15s,color .15s,transform .1s;
+  font-family:'Syne',sans-serif;
+  -webkit-user-select:none;user-select:none;
+}
+.fab-btn:hover,.fab-btn:focus{
+  background:rgba(178,172,136,.1);
+  color:rgba(232,234,230,.9);
+  outline:none;
+}
+.fab-btn:active{transform:scale(.9)}
+.fab-btn i{font-size:15px}
+.fab-lbl{font-size:9px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════
+   MODAL SYSTEM  — bottom sheets
+══════════════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(6,7,4,.84);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease;
+}
+.overlay.open{opacity:1;pointer-events:all}
+
+.sheet{
+  width:100%;max-width:390px;
+  background:#141608;
+  border:1px solid rgba(178,172,136,0.12);
+  border-bottom:none;
+  border-radius:26px 26px 0 0;
+  padding:0 20px 50px;
+  max-height:90dvh;overflow-y:auto;
+  transform:translateY(100%);
+  transition:transform .36s cubic-bezier(.32,0,.15,1);
+}
+.overlay.open .sheet{transform:translateY(0)}
+
+.handle{
+  width:38px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,.14);
+  margin:14px auto 22px;
+}
+.sh-title{
+  font-family:'Syne',sans-serif;
+  font-size:19px;font-weight:700;letter-spacing:-.3px;
+  margin-bottom:4px;
+}
+.sh-sub{font-size:13px;color:var(--t2);margin-bottom:22px;line-height:1.5}
+
+/* ── QR ── */
+.qr-box{
+  background:#fff;border-radius:18px;
+  padding:14px;width:fit-content;
+  margin:0 auto 14px;
+  box-shadow:0 12px 40px rgba(91,110,245,.2),0 4px 12px rgba(0,0,0,.2);
+}
+.qr-url-txt{
+  font-size:11px;color:var(--t3);
+  font-family:'Syne',sans-serif;
+  text-align:center;word-break:break-all;
+  margin-bottom:14px;line-height:1.5;
+}
+.qr-dl{
+  width:100%;padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,#B2AC88 0%,#d0ccaa 100%);color:#0c0d08;
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .15s,box-shadow .2s;
+  box-shadow:0 6px 20px rgba(178,172,136,.25);
+}
+.qr-dl:active{opacity:.85}
+
+/* ── NFC ── */
+.nfc-wrap{
+  position:relative;width:110px;height:110px;
+  margin:4px auto 18px;
+}
+.nfc-r{
+  position:absolute;border-radius:50%;
+  border:1.5px solid rgba(91,110,245,.4);
+  opacity:0;animation:nfcw 2.6s ease-out infinite;
+}
+.nfc-r:nth-child(1){inset:28px;animation-delay:0s}
+.nfc-r:nth-child(2){inset:13px;animation-delay:.6s}
+.nfc-r:nth-child(3){inset:0;animation-delay:1.2s}
+.nfc-core{
+  position:absolute;inset:36px;border-radius:50%;
+  background:var(--air-grad);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;color:#fff;
+  box-shadow:0 0 24px rgba(91,110,245,.4);
+}
+@keyframes nfcw{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+#nfc-msg{font-size:13px;color:var(--t2);text-align:center;line-height:1.65;margin-bottom:16px}
+
+/* ── Share options ── */
+.sopts{display:flex;flex-direction:column;gap:6px}
+.sopt{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 14px;border-radius:12px;
+  border:1px solid var(--bd);background:var(--s1);
+  cursor:pointer;-webkit-user-select:none;user-select:none;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.sopt:hover{background:var(--s2);border-color:rgba(91,110,245,.2)}
+.sopt:active{transform:scale(.985)}
+.sopt-ico{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.sopt-body h4{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.sopt-body p{font-size:11px;color:var(--t3)}
+
+/* ── Exchange Contact Form ── */
+.xc-form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.xc-field{
+  padding:13px 15px;border-radius:11px;
+  background:var(--s2);
+  border:1px solid var(--bd);
+  color:var(--t1);font-size:14px;font-family:'Manrope',sans-serif;
+  transition:border-color .15s;outline:none;
+}
+.xc-field::placeholder{color:var(--t3)}
+.xc-field:focus{border-color:rgba(91,110,245,.4)}
+.xc-submit{
+  padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,#B2AC88 0%,#d0ccaa 100%);color:#0c0d08;
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:700;
+  border:none;cursor:pointer;
+  box-shadow:0 6px 20px rgba(178,172,136,.22);
+  transition:opacity .15s,transform .12s,box-shadow .2s;
+}
+.xc-submit:active{opacity:.85;transform:scale(.98)}
+.xc-success{
+  text-align:center;padding:20px 0;
+  display:none;
+}
+.xc-success-icon{font-size:40px;margin-bottom:10px}
+.xc-success-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.xc-success-sub{font-size:13px;color:var(--t2)}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+.toast{
+  position:fixed;top:16px;left:50%;
+  transform:translateX(-50%) translateY(-80px);
+  background:var(--air-grad);color:#fff;
+  font-family:'Syne',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:10px 20px;border-radius:50px;
+  z-index:1000;white-space:nowrap;pointer-events:none;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 6px 24px rgba(91,110,245,.4);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ══════════════════════════════════════════════
+   ENTRY ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes up{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.a1{animation:up .55s cubic-bezier(.22,1,.36,1) .04s both}
+.a2{animation:up .55s cubic-bezier(.22,1,.36,1) .10s both}
+.a3{animation:up .55s cubic-bezier(.22,1,.36,1) .17s both}
+.a4{animation:up .55s cubic-bezier(.22,1,.36,1) .24s both}
+.a5{animation:up .55s cubic-bezier(.22,1,.36,1) .31s both}
+.a6{animation:up .55s cubic-bezier(.22,1,.36,1) .38s both}
+.a7{animation:up .55s cubic-bezier(.22,1,.36,1) .45s both}
+.a8{animation:up .55s cubic-bezier(.22,1,.36,1) .52s both}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Hero background glow -->
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a class="topbar-url" href="https://airusia.com" target="_blank">card.airusia.com</a>
+    <button class="topbar-share" onclick="openSheet('share')" aria-label="Поделиться">
+      <i class="fas fa-share-nodes"></i>
+    </button>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="avatar-wrap a1">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <img src="foto/photo.jpg" alt="Руслан Ахмеров" loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="avatar-initials" style="display:none"></div>
+      </div>
+      <div class="online-dot" title="Online"></div>
+    </div>
+
+    <h1 class="hero-name a2">
+      <span class="name-ru">Руслан Ахмеров</span>
+      <span class="name-en">Ruslan Akhmerov</span>
+    </h1>
+    <p class="hero-role a2">Founder · Digital Infrastructure · AI</p>
+
+    <p class="hero-bio a3">
+      Строю платформы для выбора цифровых решений,<br>
+      автоматизации и инфраструктуры бизнеса
+    </p>
+
+    <div class="tags a3">
+      <span class="tag">Investors</span>
+      <span class="tag">Partnerships</span>
+      <span class="tag">Media</span>
+      <span class="tag">Hiring</span>
+    </div>
+
+    <a class="btn-save a4" id="save-btn" href="ruslan_akhmerov.vcf" download>
+      <i class="fas fa-address-card" style="font-size:16px"></i>
+      Save Contact
+      <i class="arr fas fa-arrow-right"></i>
+    </a>
+
+    <button class="btn-exchange a4" onclick="openSheet('exchange')">
+      <i class="fas fa-arrows-left-right" style="font-size:14px"></i>
+      Exchange Contact
+    </button>
+  </div>
+
+  <!-- ══ 3D SOCIAL ICONS ══ -->
+  <div class="sec a5">Контакты</div>
+  <div class="social-grid a5">
+    <a class="s-item" data-social="telegram" href="https://t.me/airusy" target="_blank" rel="noopener">
+      <div class="s-icon ic-tg">
+        <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" width="36" height="36"><path fill="#fff" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></svg>
+      </div>
+      <span class="s-lbl">Telegram</span>
+    </a>
+    <a class="s-item" data-social="email" href="mailto:partner@airusia.com">
+      <div class="s-icon ic-mail">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36"><path fill="#fff" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <span class="s-lbl">Email</span>
+    </a>
+    <a class="s-item" data-social="phone" href="#" rel="noopener">
+      <div class="s-icon ic-ph">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <span class="s-lbl">Позвонить</span>
+    </a>
+    <a class="s-item" data-social="whatsapp" href="#" target="_blank" rel="noopener">
+      <div class="s-icon ic-wa">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 362" width="36" height="36"><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg>
+      </div>
+      <span class="s-lbl">WhatsApp</span>
+    </a>
+    <a class="s-item" data-social="linkedin" href="https://linkedin.com/in/ruslanakhmerov" target="_blank" rel="noopener">
+      <div class="s-icon ic-li">
+        <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" width="36" height="36"><path fill="#fff" d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009-.002-12.157 9.851-22.014 22.008-22.016 12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg>
+      </div>
+      <span class="s-lbl">LinkedIn</span>
+    </a>
+    <a class="s-item" data-social="x" href="https://x.com/airusy" target="_blank" rel="noopener">
+      <div class="s-icon ic-x">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><path fill="#fff" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
+      </div>
+      <span class="s-lbl">X</span>
+    </a>
+    <a class="s-item" data-social="instagram" href="https://instagram.com/airusy" target="_blank" rel="noopener">
+      <div class="s-icon ic-ig">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264.583 264.583" width="36" height="36"><path fill="#fff" d="M132.345 33.973c-26.716 0-30.07.117-40.563.594-10.472.48-17.62 2.136-23.876 4.567-6.47 2.51-11.958 5.87-17.426 11.335-5.472 5.464-8.834 10.948-11.354 17.412-2.44 6.252-4.1 13.397-4.57 23.858-.47 10.486-.593 13.838-.593 40.535 0 26.697.119 30.037.594 40.522.482 10.465 2.14 17.609 4.57 23.859 2.515 6.465 5.876 11.95 11.346 17.414 5.466 5.468 10.955 8.834 17.42 11.345 6.26 2.431 13.41 4.088 23.881 4.567 10.493.477 13.844.594 40.559.594 26.719 0 30.061-.117 40.555-.594 10.472-.48 17.63-2.136 23.888-4.567 6.468-2.51 11.948-5.877 17.414-11.345 5.472-5.464 8.834-10.949 11.354-17.412 2.419-6.252 4.079-13.398 4.57-23.858.472-10.486.595-13.828.595-40.525s-.123-30.047-.594-40.533c-.492-10.465-2.152-17.608-4.57-23.858-2.521-6.466-5.883-11.95-11.355-17.414-5.472-5.468-10.944-8.827-17.42-11.335-6.271-2.431-13.424-4.088-23.897-4.567-10.493-.477-13.834-.594-40.558-.594zm-8.825 17.715c2.62-.004 5.542 0 8.825 0 26.266 0 29.38.094 39.752.565 9.591.438 14.797 2.04 18.264 3.385 4.591 1.782 7.864 3.912 11.305 7.352 3.443 3.44 5.575 6.717 7.362 11.305 1.346 3.46 2.951 8.663 3.388 18.247.47 10.363.573 13.475.573 39.71 0 26.233-.102 29.346-.573 39.709-.44 9.584-2.042 14.786-3.388 18.247-1.783 4.587-3.919 7.854-7.362 11.292-3.443 3.441-6.712 5.57-11.305 7.352-3.463 1.352-8.673 2.95-18.264 3.388-10.37.47-13.486.573-39.752.573-26.268 0-29.38-.102-39.751-.573-9.592-.443-14.797-2.044-18.267-3.39-4.59-1.781-7.87-3.911-11.313-7.352-3.443-3.44-5.574-6.709-7.362-11.298-1.346-3.461-2.95-8.663-3.387-18.247-.472-10.363-.566-13.476-.566-39.726s.094-29.347.566-39.71c.438-9.584 2.04-14.786 3.387-18.25 1.783-4.588 3.919-7.865 7.362-11.305 3.443-3.441 6.722-5.57 11.313-7.357 3.468-1.351 8.675-2.949 18.267-3.389 9.075-.41 12.592-.532 30.926-.553zm61.337 16.322c-6.518 0-11.805 5.277-11.805 11.792 0 6.512 5.287 11.796 11.805 11.796 6.517 0 11.804-5.284 11.804-11.796 0-6.513-5.287-11.796-11.805-11.796zm-52.512 13.782c-27.9 0-50.519 22.603-50.519 50.482 0 27.879 22.62 50.471 50.52 50.471s50.51-22.592 50.51-50.471c0-27.879-22.613-50.482-50.513-50.482zm0 17.715c18.11 0 32.792 14.67 32.792 32.767 0 18.096-14.683 32.767-32.792 32.767-18.11 0-32.791-14.671-32.791-32.767 0-18.098 14.68-32.767 32.791-32.767z"/></svg>
+      </div>
+      <span class="s-lbl">Instagram</span>
+    </a>
+    <a class="s-item" data-social="youtube" href="https://youtube.com/@airusia" target="_blank" rel="noopener">
+      <div class="s-icon ic-yt">
+        <svg viewBox="0 0 256 180" xmlns="http://www.w3.org/2000/svg" width="40" height="28"><path fill="#fff" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134Z"/><path fill="#cc0000" d="m102.421 128.06 66.328-38.418-66.328-38.418z"/></svg>
+      </div>
+      <span class="s-lbl">YouTube</span>
+    </a>
+    <a class="s-item" data-social="github" href="https://github.com/airusia" target="_blank" rel="noopener">
+      <div class="s-icon ic-gh">
+        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="36" height="36"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="#fff"/></svg>
+      </div>
+      <span class="s-lbl">GitHub</span>
+    </a>
+  </div>
+
+  <!-- ══ PROJECTS ══ -->
+  <div class="sec a6" style="margin-top:8px">Проекты</div>
+  <div class="projects a6">
+
+    <a class="proj proj-air" href="https://airusia.com" target="_blank" rel="noopener">
+      <div class="proj-line"></div>
+      <div class="proj-body">
+        <div class="proj-badge" style="padding:0;overflow:hidden;background:transparent;border:none">
+          <img src="foto/airusia-icon.png" alt="Airusia" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
+        </div>
+        <div class="proj-info">
+          <div class="proj-name">Airusia</div>
+          <div class="proj-type">Marketplace · Digital Infrastructure</div>
+          <div class="proj-desc">Единая экосистема выбора цифровых решений — CRM, AI, VPS, финтех и 700+ сервисов</div>
+        </div>
+      </div>
+      <div class="proj-chips">
+        <span class="chip">Marketplace</span><span class="chip">SaaS</span>
+        <span class="chip">AI</span><span class="chip">B2B</span>
+      </div>
+      <div class="proj-foot">
+        <div class="proj-status"><span class="dot"></span>Pre-MVP · 2026</div>
+        <div class="proj-url">airusia.com →</div>
+      </div>
+    </a>
+
+    <a class="proj proj-pxp" href="https://airusy.com" target="_blank" rel="noopener">
+      <div class="proj-line"></div>
+      <div class="proj-body">
+        <div class="proj-badge" style="padding:4px;overflow:hidden">
+          <img src="foto/airusy-pxp.png" alt="Airusy PXP" style="width:100%;height:100%;object-fit:contain;border-radius:8px">
+        </div>
+        <div class="proj-info">
+          <div class="proj-name">Airusy<sup>pxp</sup></div>
+          <div class="proj-type">People Experience Platform · HR-Tech</div>
+          <div class="proj-desc">HR-система с AI на YandexGPT — HRM, LMS, ATS, КЭДО в одном окне</div>
+        </div>
+      </div>
+      <div class="proj-chips">
+        <span class="chip">HR-Tech</span><span class="chip">AI</span>
+        <span class="chip">КЭДО</span><span class="chip">152-ФЗ</span>
+      </div>
+      <div class="proj-foot">
+        <div class="proj-status"><span class="dot"></span>В разработке</div>
+        <div class="proj-url">airusy.com →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ══ INVEST ══ -->
+  <div class="invest a7">
+    <div class="invest-label">Pre-MVP Stage · 2026</div>
+    <div class="invest-title">Ищу инвесторов и партнёров</div>
+    <div class="invest-text">Строю инфраструктурный слой цифрового рынка. Не один продукт — экосистема. Smart money для ускорения разработки и старта.</div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer a8">
+    <p class="footer-note">Открыт к диалогу.<br>Отвечаю быстро.</p>
+    <a class="footer-tg" href="https://t.me/airusy" target="_blank" rel="noopener">
+      <i class="fab fa-telegram"></i>Написать в Telegram
+    </a>
+  </div>
+
+</div><!-- /shell -->
+
+<!-- ══ FAB ══ -->
+<div class="fab" role="toolbar" aria-label="Действия с визиткой">
+  <button class="fab-btn" onclick="openSheet('qr')" aria-label="QR-код">
+    <i class="fas fa-qrcode"></i>
+    <span class="fab-lbl">QR</span>
+  </button>
+  <button class="fab-btn" onclick="openSheet('nfc')" aria-label="NFC">
+    <i class="fas fa-wifi" style="transform:rotate(90deg)"></i>
+    <span class="fab-lbl">NFC</span>
+  </button>
+  <button class="fab-btn" onclick="openSheet('share')" aria-label="Поделиться">
+    <i class="fas fa-share-nodes"></i>
+    <span class="fab-lbl">Share</span>
+  </button>
+  <button class="fab-btn" onclick="doSave()" aria-label="Сохранить контакт">
+    <i class="fas fa-address-card"></i>
+    <span class="fab-lbl">Save</span>
+  </button>
+</div>
+
+<!-- ══ MODAL: QR ══ -->
+<div class="overlay" id="ov-qr" onclick="closeOnBg(event,'qr')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="sh-title">QR-код визитки</div>
+    <div class="sh-sub">Отсканируйте для мгновенного открытия</div>
+    <div class="qr-box" id="qr-el"></div>
+    <p class="qr-url-txt" id="qr-url-txt"></p>
+    <button class="qr-dl" onclick="dlQR()">
+      <i class="fas fa-download"></i> Сохранить QR-код
+    </button>
+  </div>
+</div>
+
+<!-- ══ MODAL: NFC ══ -->
+<div class="overlay" id="ov-nfc" onclick="closeOnBg(event,'nfc')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="sh-title">Передать визитку</div>
+    <div class="sh-sub">Выберите способ — собеседник получит контакт мгновенно</div>
+    <div class="sopts">
+      <div class="sopt" onclick="sysShare();closeSheet('nfc')">
+        <div class="sopt-ico" style="background:rgba(178,172,136,.1);color:var(--sage)">
+          <i class="fas fa-share-nodes"></i>
+        </div>
+        <div class="sopt-body">
+          <h4>Поделиться напрямую</h4>
+          <p>Nearby Share (Android) · AirDrop (iPhone) · мессенджеры</p>
+        </div>
+      </div>
+      <div class="sopt" onclick="openSheet('qr');closeSheet('nfc')">
+        <div class="sopt-ico" style="background:rgba(178,172,136,.08);color:var(--sage-m)">
+          <i class="fas fa-qrcode"></i>
+        </div>
+        <div class="sopt-body">
+          <h4>QR-код</h4>
+          <p>Пусть собеседник наведёт камеру</p>
+        </div>
+      </div>
+      <div class="sopt" onclick="openSheet('exchange');closeSheet('nfc')">
+        <div class="sopt-ico" style="background:rgba(14,165,233,.07);color:#0ea5e9">
+          <i class="fas fa-arrows-left-right"></i>
+        </div>
+        <div class="sopt-body">
+          <h4>Обменяться контактами</h4>
+          <p>Собеседник вводит свои данные — вы оба сохраняете контакт</p>
+        </div>
+      </div>
+      <div class="sopt" onclick="showNFCWriter()">
+        <div class="sopt-ico" style="background:rgba(34,197,94,.07);color:#22c55e">
+          <i class="fas fa-wifi" style="transform:rotate(90deg)"></i>
+        </div>
+        <div class="sopt-body">
+          <h4>Записать NFC-стикер</h4>
+          <p>Один раз на стикер → касание любым телефоном откроет визитку</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NFC writer (скрыт по умолчанию) -->
+    <div id="nfc-writer" style="display:none;margin-top:16px">
+      <div class="nfc-wrap">
+        <div class="nfc-r"></div><div class="nfc-r"></div><div class="nfc-r"></div>
+        <div class="nfc-core"><i class="fas fa-wifi" style="transform:rotate(90deg)"></i></div>
+      </div>
+      <div id="nfc-msg" style="font-size:13px;color:var(--t2);text-align:center;line-height:1.65;margin-bottom:8px">
+        Поднесите NFC-стикер к задней крышке...
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: SHARE ══ -->
+<div class="overlay" id="ov-share" onclick="closeOnBg(event,'share')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="sh-title">Поделиться</div>
+    <div class="sh-sub">Передайте визитку любым удобным способом</div>
+    <div class="sopts">
+      <div class="sopt" onclick="sysShare()">
+        <div class="sopt-ico" style="background:rgba(91,110,245,.08);color:#60a5fa"><i class="fas fa-share-nodes"></i></div>
+        <div class="sopt-body"><h4>Системный шеринг</h4><p>AirDrop · Bluetooth · любой мессенджер</p></div>
+      </div>
+      <div class="sopt" onclick="copyUrl()">
+        <div class="sopt-ico" style="background:rgba(255,255,255,.04);color:var(--t2)"><i class="fas fa-link"></i></div>
+        <div class="sopt-body"><h4>Скопировать ссылку</h4><p>Вставить в чат или письмо</p></div>
+      </div>
+      <div class="sopt" onclick="toTg()">
+        <div class="sopt-ico" style="background:rgba(42,171,238,.08);color:#2aabee"><i class="fab fa-telegram"></i></div>
+        <div class="sopt-body"><h4>Telegram</h4><p>Поделиться через Telegram</p></div>
+      </div>
+      <div class="sopt" onclick="toWa()">
+        <div class="sopt-ico" style="background:rgba(37,211,102,.07);color:#25d366"><i class="fab fa-whatsapp"></i></div>
+        <div class="sopt-body"><h4>WhatsApp</h4><p>Поделиться через WhatsApp</p></div>
+      </div>
+      <div class="sopt" onclick="doSave()">
+        <div class="sopt-ico" style="background:rgba(91,110,245,.07);color:#60a5fa"><i class="fas fa-address-card"></i></div>
+        <div class="sopt-body"><h4>Сохранить контакт (.vcf)</h4><p>Добавить в адресную книгу</p></div>
+      </div>
+      <div class="sopt" onclick="openSheet('qr');closeSheet('share')">
+        <div class="sopt-ico" style="background:rgba(255,255,255,.04);color:var(--t2)"><i class="fas fa-qrcode"></i></div>
+        <div class="sopt-body"><h4>QR-код</h4><p>Показать для сканирования</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: EXCHANGE CONTACT ══ -->
+<div class="overlay" id="ov-exchange" onclick="closeOnBg(event,'exchange')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="handle"></div>
+    <div class="sh-title">Exchange Contact</div>
+    <div class="sh-sub">Оставьте свои данные — и получите мой контакт</div>
+
+    <div id="xc-form-wrap">
+      <div class="xc-form">
+        <input class="xc-field" id="xc-name" type="text" placeholder="Ваше имя *" autocomplete="name">
+        <input class="xc-field" id="xc-company" type="text" placeholder="Компания (необязательно)" autocomplete="organization">
+        <input class="xc-field" id="xc-phone" type="tel" placeholder="Телефон или Telegram (необязательно)" autocomplete="tel">
+        <input class="xc-field" id="xc-email" type="email" placeholder="Email (необязательно)" autocomplete="email">
+      </div>
+      <button class="xc-submit" onclick="submitExchange()">
+        <i class="fas fa-arrows-left-right"></i> Обменяться контактами
+      </button>
+    </div>
+
+    <div class="xc-success" id="xc-success">
+      <div class="xc-success-icon">🤝</div>
+      <div class="xc-success-title">Отлично!</div>
+      <div class="xc-success-sub">Мой контакт сохранён в ваш телефон.<br>Хорошо пообщаться!</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════
+   SOCIAL CONFIG — заполни нужные, пустые = скрыты
+════════════════════════════════════════ */
+const SOCIAL = {
+  telegram:  'https://t.me/airusy',
+  email:     'mailto:partner@airusia.com',
+  phone:     '+79934011858',   // заполнен → показывает WhatsApp автоматически
+  whatsapp:  '',               // оставь пустым — сгенерируется из phone
+  linkedin:  '',
+  x:         '',
+  instagram: '',
+  youtube:   '',
+  github:    '',
+};
+
+function initSocials() {
+  document.querySelectorAll('.s-item[data-social]').forEach(el => {
+    const key = el.dataset.social;
+    let val = SOCIAL[key] || '';
+    if (key === 'phone' && !val && SOCIAL.phone)
+      val = 'tel:' + SOCIAL.phone.replace(/\s/g,'');
+    if (key === 'whatsapp' && !val && SOCIAL.phone)
+      val = 'https://wa.me/' + SOCIAL.phone.replace(/\D/g,'');
+    if (val) {
+      el.href = val;
+      el.style.display = '';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+}
+initSocials();
+
+/* ════════════════════════════════════════
+   METADATA
+════════════════════════════════════════ */
+const CARD_URL   = location.href.split(/[?#]/)[0];
+const CARD_TITLE = 'Ruslan Akhmerov — Founder, Airusia';
+const CARD_TEXT  = 'Founder · Digital Infrastructure · AI\nTG: @airusy | partner@airusia.com';
+
+/* ════════════════════════════════════════
+   QR CODE
+════════════════════════════════════════ */
+let _qr = false;
+function mkQR() {
+  if (_qr) return;
+  const el = document.getElementById('qr-el');
+  el.innerHTML = '';
+  new QRCode(el, {
+    text: CARD_URL, width: 200, height: 200,
+    colorDark: '#07070e', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+  document.getElementById('qr-url-txt').textContent = CARD_URL;
+  _qr = true;
+}
+function dlQR() {
+  const c = document.querySelector('#qr-el canvas');
+  const img = document.querySelector('#qr-el img');
+  const src = c ? c.toDataURL() : img?.src;
+  if (!src) return;
+  Object.assign(document.createElement('a'), {
+    download: 'ruslan-akhmerov-qr.png', href: src
+  }).click();
+  showToast('QR сохранён ✓');
+}
+
+/* ════════════════════════════════════════
+   MODALS
+════════════════════════════════════════ */
+function openSheet(t) {
+  if (t === 'qr') mkQR();
+  if (t === 'nfc') {
+    const w = document.getElementById('nfc-writer');
+    if (w) w.style.display = 'none';
+  }
+  document.getElementById('ov-' + t).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(t) {
+  document.getElementById('ov-' + t).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnBg(e, t) { if (e.target === e.currentTarget) closeSheet(t); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') ['qr','nfc','share','exchange'].forEach(closeSheet);
+});
+
+/* ════════════════════════════════════════
+   SHARE
+════════════════════════════════════════ */
+async function sysShare() {
+  if (navigator.share) {
+    try { await navigator.share({ title: CARD_TITLE, text: CARD_TEXT, url: CARD_URL }); return; }
+    catch(e) { if (e.name === 'AbortError') return; }
+  }
+  copyUrl();
+}
+async function copyUrl() {
+  try { await navigator.clipboard.writeText(CARD_URL); }
+  catch {
+    const i = Object.assign(document.createElement('input'), { value: CARD_URL });
+    document.body.appendChild(i); i.select(); document.execCommand('copy');
+    document.body.removeChild(i);
+  }
+  showToast('Ссылка скопирована ✓');
+}
+function toTg() {
+  window.open('https://t.me/share/url?url=' + encodeURIComponent(CARD_URL)
+    + '&text=' + encodeURIComponent(CARD_TITLE), '_blank');
+}
+function toWa() {
+  window.open('https://wa.me/?text=' + encodeURIComponent(CARD_TITLE + '\n' + CARD_URL), '_blank');
+}
+
+/* ════════════════════════════════════════
+   vCARD SAVE
+════════════════════════════════════════ */
+function buildVCard(name, company, phone, email) {
+  const lines = [
+    'BEGIN:VCARD','VERSION:3.0',
+    'FN:' + (name || 'Ruslan Akhmerov'),
+    'N:' + (name ? name.split(' ').reverse().join(';') + ';;;' : 'Akhmerov;Ruslan;;;'),
+    company ? 'ORG:' + company : 'ORG:Airusia / Airusy PXP',
+    'TITLE:Founder & Product Builder',
+    'TEL;TYPE=CELL:' + (phone || SOCIAL.phone || '+7XXXXXXXXXX'),
+    'EMAIL;TYPE=WORK:' + (email || 'partner@airusia.com'),
+    'URL;TYPE=HOME:' + CARD_URL,
+    'URL;TYPE=WORK:https://airusia.com',
+    'URL;TYPE=WORK:https://airusy.com',
+    'X-SOCIALPROFILE;TYPE=telegram:https://t.me/airusy',
+    'NOTE:Founder Airusia & Airusy PXP. TG: @airusy',
+    'END:VCARD'
+  ].filter(Boolean).join('\r\n');
+  return lines;
+}
+function doSave() {
+  const v = buildVCard();
+  const url = URL.createObjectURL(new Blob([v], { type: 'text/vcard;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href: url, download: 'Ruslan-Akhmerov.vcf' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast('Контакт сохранён ✓');
+}
+
+/* ── Save button ── */
+const sb = document.getElementById('save-btn');
+if (sb) {
+  sb.addEventListener('click', e => {
+    fetch('ruslan_akhmerov.vcf').then(r => {
+      if (!r.ok) { e.preventDefault(); doSave(); }
+    }).catch(() => { e.preventDefault(); doSave(); });
+    setTimeout(() => showToast('Контакт сохранён ✓'), 200);
+  });
+}
+
+/* ════════════════════════════════════════
+   EXCHANGE CONTACT
+════════════════════════════════════════ */
+function submitExchange() {
+  const name    = document.getElementById('xc-name').value.trim();
+  const company = document.getElementById('xc-company').value.trim();
+  const phone   = document.getElementById('xc-phone').value.trim();
+  const email   = document.getElementById('xc-email').value.trim();
+
+  if (!name) {
+    document.getElementById('xc-name').focus();
+    document.getElementById('xc-name').style.borderColor = 'rgba(255,80,80,.5)';
+    showToast('Введите ваше имя');
+    return;
+  }
+
+  /* Download Ruslan's vCard */
+  doSave();
+
+  /* Show success */
+  document.getElementById('xc-form-wrap').style.display = 'none';
+  document.getElementById('xc-success').style.display = 'block';
+
+  /* Optionally log exchange (webhook) — раскомментируй для своего сервиса:
+  fetch('https://your-service.com/exchange', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, company, phone, email, ts: new Date().toISOString() })
+  }).catch(() => {}); */
+
+  showToast('Обмен завершён! ✓');
+  setTimeout(() => closeSheet('exchange'), 3000);
+}
+
+/* ════════════════════════════════════════
+   NFC STICKER WRITER
+════════════════════════════════════════ */
+function showNFCWriter() {
+  const wrap = document.getElementById('nfc-writer');
+  wrap.style.display = 'block';
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  writeNFCSticker();
+}
+
+async function writeNFCSticker() {
+  const el = document.getElementById('nfc-msg');
+  if (!('NDEFReader' in window)) {
+    el.innerHTML =
+      '<strong style="color:var(--sage)">NFC недоступен в браузере.</strong><br><br>' +
+      'Используйте приложение <b>NFC Tools</b> (Android) — запишите URL:<br>' +
+      '<span style="color:var(--sage-m);word-break:break-all">' + CARD_URL + '</span>';
+    return;
+  }
+  try {
+    el.textContent = 'Поднесите NFC-стикер к задней крышке...';
+    await new NDEFReader().write({ records: [{ recordType: 'url', data: CARD_URL }] });
+    el.innerHTML =
+      '<span style="color:var(--green);font-weight:700">✓ Стикер записан!</span><br>' +
+      'Касание любым телефоном откроет визитку автоматически.';
+  } catch(e) {
+    const m = {
+      NotAllowedError: 'Разрешите NFC в настройках браузера.',
+      NotSupportedError: 'Устройство не поддерживает NFC.'
+    };
+    el.innerHTML = m[e.name] || 'Ошибка. Попробуйте NFC Tools.';
+  }
+}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+let _tt;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ════════════════════════════════════════
+   PWA
+════════════════════════════════════════ */
+window.addEventListener('beforeinstallprompt', e => e.preventDefault());
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Dev tools — not needed on site
+get_colors.py
+preview.py
+scrape_sites.py
+preview.png
+airusia_top.png
+airusy_top.png
+airusia_screenshot.png
+airusy_screenshot.png
+
+# IDE
+.claude/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Unused photos
+foto/chatgpt-1.png
+foto/chatgpt-2.png
+foto/chatgpt-3.png
+foto/1763458880.png
+foto/4088407364115474384.jpg
